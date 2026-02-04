@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cricket Scorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Cricket Scorer</h1>
+
+    <section class="scoreboard" id="scoreboard">
+      <div class="team">
+        <label for="teamName">Team:</label>
+        <input id="teamName" type="text" value="Home" />
+      </div>
+      <div class="scores">
+        <div class="score">
+          <div class="label">Score</div>
+          <div id="scoreDisplay" class="value">0 / 0</div>
+        </div>
+        <div class="overs">
+          <div class="label">Overs</div>
+          <div id="oversDisplay" class="value">0.0</div>
+        </div>
+        <div class="totalBalls">
+          <div class="label">Total Balls</div>
+          <div id="ballsDisplay" class="value">0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <h2>Play Actions</h2>
+
+      <div class="button-row">
+        <button class="action" data-run="0">Dot</button>
+        <button class="action" data-run="1">1</button>
+        <button class="action" data-run="2">2</button>
+        <button class="action" data-run="3">3</button>
+        <button class="action" data-run="4">4</button>
+        <button class="action" data-run="6">6</button>
+        <button id="wicketBtn" class="action">Wicket</button>
+      </div>
+
+      <div class="extras">
+        <h3>Extras (don't count as legal balls)</h3>
+        <div class="button-row">
+          <button id="wideBtn" class="action">Wide (+1)</button>
+          <button id="noBallBtn" class="action">No-ball (+1)</button>
+        </div>
+      </div>
+
+      <div class="misc">
+        <button id="undoBtn" class="action">Undo Last</button>
+        <button id="resetBtn" class="action danger">Reset</button>
+      </div>
+    </section>
+
+    <section class="log">
+      <h2>Ball-by-ball Log</h2>
+      <div id="logList" class="log-list"></div>
+    </section>
+
+    <footer>
+      <small>Basic scorer: wides/no-balls add 1 run and are not legal balls. No free-hit logic included.</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
